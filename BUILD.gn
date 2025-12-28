@@ -1,0 +1,14 @@
+pkggroup("mds") {
+}
+
+config("drv_simulate_cfg") {
+  include_dirs = [ "include/" ]
+}
+
+static_library("drv_simulate") {
+  sources = [ "src/drv_led_simulate.c" ]
+
+  public_deps = [ ":mds" ]
+
+  public_configs = [ ":drv_simulate_cfg" ]
+}
